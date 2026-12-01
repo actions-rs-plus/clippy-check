@@ -20528,7 +20528,7 @@ var range$1 = /* @__PURE__ */ __name$1((a, b, str) => {
 	}
 	return result;
 }, "range");
-// node_modules/.pnpm/brace-expansion@5.1.0/node_modules/brace-expansion/dist/esm/index.js
+// node_modules/.pnpm/brace-expansion@5.1.2/node_modules/brace-expansion/dist/esm/index.js
 var escSlash = "\0SLASH" + Math.random().toFixed(16) + "\0";
 var escOpen = "\0OPEN" + Math.random().toFixed(16) + "\0";
 var escClose = "\0CLOSE" + Math.random().toFixed(16) + "\0";
@@ -20554,9 +20554,11 @@ function numeric(str) {
 	return !isNaN(str) ? parseInt(str, 10) : str.charCodeAt(0);
 }
 function escapeBraces(str) {
+	if (str.indexOf("\\") === -1) return str;
 	return str.replace(slashPattern, escSlash).replace(openPattern, escOpen).replace(closePattern, escClose).replace(commaPattern, escComma).replace(periodPattern, escPeriod);
 }
 function unescapeBraces(str) {
+	if (str.indexOf("\0") === -1) return str;
 	return str.replace(escSlashPattern, "\\").replace(escOpenPattern, "{").replace(escClosePattern, "}").replace(escCommaPattern, ",").replace(escPeriodPattern, ".");
 }
 function pushAll(target, items) {
@@ -20701,7 +20703,7 @@ function expandSequence(body, isAlphaSequence, max, maxLength, budget) {
 		incr *= -1;
 		test = gte;
 	}
-	const pad = n.some(isPadded);
+	const pad = isPadded(n[0]) || isPadded(n[1]);
 	const cost = pad ? width : 1;
 	let length = 0;
 	for (let i = x; test(i, y) && N.length < max; i += incr) {
