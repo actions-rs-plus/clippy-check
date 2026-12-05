@@ -32,8 +32,8 @@ import zlib from "node:zlib";
 import fs$1 from "node:fs";
 // \0rolldown/runtime.js
 var __create = Object.create;
-var __defProp$1 = Object.defineProperty;
-var __name$1 = (target, value) => __defProp$1(target, "name", {
+var __defProp = Object.defineProperty;
+var __name = (target, value) => __defProp(target, "name", {
 	value,
 	configurable: true
 });
@@ -52,18 +52,18 @@ var __esmMin = (fn, res, err) => () => {
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __exportAll = (all, flags) => {
 	let target = Object.setPrototypeOf({}, null);
-	for (var name in all) __defProp$1(target, name, {
+	for (var name in all) __defProp(target, name, {
 		get: all[name],
 		enumerable: true
 	});
-	if (!(flags & 1)) __defProp$1(target, Symbol.toStringTag, { value: "Module" });
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
 	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
 		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
 			desc = __getOwnPropDesc(from, key);
-			__defProp$1(to, key, {
+			__defProp(to, key, {
 				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
 				enumerable: !desc || desc.enumerable
 			});
@@ -71,49 +71,50 @@ var __copyProps = (to, from, except, desc) => {
 	}
 	return to;
 };
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp$1(target, "default", {
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", {
 	value: mod,
 	enumerable: true
 }) : target, mod));
-var __toCommonJS = (mod) => __hasOwnProp.call(mod, "module.exports") ? mod["module.exports"] : __copyProps(__defProp$1({}, "__esModule", { value: true }), mod);
+var __toCommonJS = (mod) => __hasOwnProp.call(mod, "module.exports") ? mod["module.exports"] : __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 var __require = /* #__PURE__ */ (() => createRequire(import.meta.url))();
-__name$1(normalizeSeparators$1, "normalizeSeparators");
-__name$1(match$1, "match");
-__name$1(createClientLogger$1, "createClientLogger");
-__name$1(createHttpHeaders$1, "createHttpHeaders");
-__name$1(randomUUID$1, "randomUUID");
-__name$1(createPipelineRequest$1, "createPipelineRequest");
-__name$1(createEmptyPipeline$1, "createEmptyPipeline");
-__name$1(isError$1, "isError");
-__name$1(isRestError$2, "isRestError");
-__name$1(uint8ArrayToString$1, "uint8ArrayToString");
-__name$1(stringToUint8Array$1, "stringToUint8Array");
-__name$1(createDefaultHttpClient$2, "createDefaultHttpClient");
-__name$1(logPolicy$1, "logPolicy");
-__name$1(delay$2, "delay");
-__name$1(defaultRetryPolicy$1, "defaultRetryPolicy");
-__name$1(formDataPolicy$1, "formDataPolicy");
-__name$1(agentPolicy$1, "agentPolicy");
-__name$1(tlsPolicy$1, "tlsPolicy");
-__name$1(getDefaultProxySettings$1, "getDefaultProxySettings");
-__name$1(proxyPolicy$1, "proxyPolicy");
-__name$1(decompressResponsePolicy$1, "decompressResponsePolicy");
-__name$1(redirectPolicy$1, "redirectPolicy");
-__name$1(multipartPolicy$1, "multipartPolicy");
-__name$1(getUserAgentString$1, "getUserAgentString");
-__name$1(delay$1, "delay");
-__name$1(getRawContent$1, "getRawContent");
-__name$1(isRestError$1, "isRestError");
-__name$1(wrapAbortSignalLike$1, "wrapAbortSignalLike");
-__name$1(createDefaultHttpClient$1, "createDefaultHttpClient");
-__name$1(getCachedDefaultHttpClient$1, "getCachedDefaultHttpClient");
-__name$1(validateEntityName$1, "validateEntityName");
-__name$1(getIgnoreAttributesFn$1, "getIgnoreAttributesFn");
-__name$1(replaceEntitiesValue$1, "replaceEntitiesValue");
-__name$1(propName$1, "propName");
-__name$1(setURLParameter$1, "setURLParameter");
-__name$1(base64encode$1, "base64encode");
-__name$1(saveCache$1, "saveCache");
+__name(normalizeSeparators$1, "normalizeSeparators");
+__name(getInput$1, "getInput");
+__name(match$1, "match");
+__name(createClientLogger$1, "createClientLogger");
+__name(createHttpHeaders$1, "createHttpHeaders");
+__name(randomUUID$1, "randomUUID");
+__name(createPipelineRequest$1, "createPipelineRequest");
+__name(createEmptyPipeline$1, "createEmptyPipeline");
+__name(isError$1, "isError");
+__name(isRestError$2, "isRestError");
+__name(uint8ArrayToString$1, "uint8ArrayToString");
+__name(stringToUint8Array$1, "stringToUint8Array");
+__name(createDefaultHttpClient$2, "createDefaultHttpClient");
+__name(logPolicy$1, "logPolicy");
+__name(delay$2, "delay");
+__name(defaultRetryPolicy$1, "defaultRetryPolicy");
+__name(formDataPolicy$1, "formDataPolicy");
+__name(agentPolicy$1, "agentPolicy");
+__name(tlsPolicy$1, "tlsPolicy");
+__name(getDefaultProxySettings$1, "getDefaultProxySettings");
+__name(proxyPolicy$1, "proxyPolicy");
+__name(decompressResponsePolicy$1, "decompressResponsePolicy");
+__name(redirectPolicy$1, "redirectPolicy");
+__name(multipartPolicy$1, "multipartPolicy");
+__name(getUserAgentString$1, "getUserAgentString");
+__name(delay$1, "delay");
+__name(getRawContent$1, "getRawContent");
+__name(isRestError$1, "isRestError");
+__name(wrapAbortSignalLike$1, "wrapAbortSignalLike");
+__name(createDefaultHttpClient$1, "createDefaultHttpClient");
+__name(getCachedDefaultHttpClient$1, "getCachedDefaultHttpClient");
+__name(validateEntityName$1, "validateEntityName");
+__name(getIgnoreAttributesFn$1, "getIgnoreAttributesFn");
+__name(replaceEntitiesValue$1, "replaceEntitiesValue");
+__name(propName$1, "propName");
+__name(setURLParameter$1, "setURLParameter");
+__name(base64encode$1, "base64encode");
+__name(saveCache$1, "saveCache");
 // node_modules/.pnpm/source-map@0.6.1/node_modules/source-map/lib/base64.js
 var require_base64 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var intToCharMap = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split("");
@@ -20194,7 +20195,7 @@ function setSecret(secret) {
 * @param     options  optional. See InputOptions.
 * @returns   string
 */
-function getInput(name, options) {
+function getInput$1(name, options) {
 	const val = process.env[`INPUT_${name.replace(/ /g, "_").toUpperCase()}`] || "";
 	if (options && options.required && !val) throw new Error(`Input required and not supplied: ${name}`);
 	if (options && options.trimWhitespace === false) return val;
@@ -20269,13 +20270,7 @@ function startGroup(name) {
 function endGroup() {
 	issue("endgroup");
 }
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.2_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/_virtual/_rolldown/runtime.js
-var __defProp = Object.defineProperty;
-var __name = (target, value) => __defProp(target, "name", {
-	value,
-	configurable: true
-});
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.2_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/base-program.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/base-program.js
 var BaseProgram = class {
 	path;
 	constructor(path) {
@@ -20285,15 +20280,6 @@ var BaseProgram = class {
 		return exec(this.path, arguments_, options);
 	}
 };
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.2_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/crates.js
-async function resolveVersion(crate) {
-	const url = `https://crates.io/api/v1/crates/${crate}`;
-	const response = await new HttpClient("@actions-rs-plus (https://github.com/actions-rs-plus/)").getJson(url);
-	if (response.result === null) throw new Error(`Unable to fetch latest crate version of "${crate}"`);
-	if ("errors" in response.result) throw new Error(`Unable to fetch latest crate version of "${crate}", server returned ${JSON.stringify(response.result, null, 2)}`);
-	if (response.result.crate?.newest_version === void 0) throw new Error(`Unable to fetch latest crate version of "${crate}"`);
-	return response.result.crate.newest_version;
-}
 // node_modules/.pnpm/@actions+glob@0.7.0/node_modules/@actions/glob/lib/internal-glob-options-helper.js
 /**
 * Returns a copy with defaults filled in.
@@ -20494,7 +20480,7 @@ function partialMatch(patterns, itemPath) {
 	return patterns.some((x) => !x.negate && x.partialMatch(itemPath));
 }
 // node_modules/.pnpm/balanced-match@4.0.4/node_modules/balanced-match/dist/esm/index.js
-var range$1 = /* @__PURE__ */ __name$1((a, b, str) => {
+var range$1 = /* @__PURE__ */ __name((a, b, str) => {
 	let begs;
 	let beg;
 	let left;
@@ -21028,7 +21014,7 @@ var startNoDot = "(?!\\.)";
 var addPatternStart = /* @__PURE__ */ new Set(["[", "."]);
 var justDots = /* @__PURE__ */ new Set(["..", "."]);
 var reSpecials = /* @__PURE__ */ new Set("().*{}+?[]^$\\!");
-var regExpEscape$1 = /* @__PURE__ */ __name$1((s) => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&"), "regExpEscape");
+var regExpEscape$1 = /* @__PURE__ */ __name((s) => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&"), "regExpEscape");
 var qmark = "[^/]";
 var star$1 = "[^/]*?";
 var starNoEmpty = "[^/]+?";
@@ -21487,7 +21473,7 @@ _a = AST;
 * If the {@link MinimatchOptions.magicalBraces} option is used,
 * then braces (`{` and `}`) will be escaped.
 */
-var escape$1 = /* @__PURE__ */ __name$1((s, { windowsPathsNoEscape = false, magicalBraces = false } = {}) => {
+var escape$1 = /* @__PURE__ */ __name((s, { windowsPathsNoEscape = false, magicalBraces = false } = {}) => {
 	if (magicalBraces) return windowsPathsNoEscape ? s.replace(/[?*()[\]{}]/g, "[$&]") : s.replace(/[?*()[\]\\{}]/g, "\\$&");
 	return windowsPathsNoEscape ? s.replace(/[?*()[\]]/g, "[$&]") : s.replace(/[?*()[\]\\]/g, "\\$&");
 }, "escape");
@@ -24512,7 +24498,7 @@ function getRuntimeToken() {
 */
 var AbortError$1 = class extends Error {
 	static {
-		__name$1(this, "AbortError");
+		__name(this, "AbortError");
 	}
 	constructor(message) {
 		super(message);
@@ -25227,7 +25213,7 @@ var errorSanitizer = new Sanitizer();
 */
 var RestError$2 = class RestError$2 extends Error {
 	static {
-		__name$1(this, "RestError");
+		__name(this, "RestError");
 	}
 	/**
 	* Something went wrong when making the request.
@@ -49394,7 +49380,7 @@ var getBlockListOperationSpec = {
 // node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@7.2.0/node_modules/@azure/storage-blob/dist/esm/generated/src/storageClient.js
 var StorageClient$1 = class extends ExtendedServiceClient {
 	static {
-		__name$1(this, "StorageClient");
+		__name(this, "StorageClient");
 	}
 	url;
 	version;
@@ -60821,7 +60807,16 @@ function saveCacheV2(paths_1, key_1, options_1) {
 		return cacheId;
 	});
 }
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.2_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cargo.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/crates.js
+async function resolveVersion(crate) {
+	const url = `https://crates.io/api/v1/crates/${crate}`;
+	const response = await new HttpClient("@actions-rs-plus (https://github.com/actions-rs-plus/)").getJson(url);
+	if (response.result === null) throw new Error(`Unable to fetch latest crate version of "${crate}"`);
+	if ("errors" in response.result) throw new Error(`Unable to fetch latest crate version of "${crate}", server returned ${JSON.stringify(response.result, null, 2)}`);
+	if (response.result.crate?.newest_version === void 0) throw new Error(`Unable to fetch latest crate version of "${crate}"`);
+	return response.result.crate.newest_version;
+}
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cargo.js
 var Cargo = class Cargo extends BaseProgram {
 	constructor(pathToCargo) {
 		super(pathToCargo);
@@ -60915,7 +60910,7 @@ var Cargo = class Cargo extends BaseProgram {
 		return result;
 	}
 };
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.2_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cross.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cross.js
 var Cross = class Cross extends BaseProgram {
 	constructor(path) {
 		super(path);
@@ -60944,7 +60939,7 @@ var Cross = class Cross extends BaseProgram {
 		}
 	}
 };
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.2_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/input.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/input.js
 /**
 * Workaround for a GitHub weird input naming.
 *
@@ -60956,14 +60951,13 @@ var Cross = class Cross extends BaseProgram {
 * @param {string} options Status of the check, optional.
 * @returns {string} Value from the input set, or `""` (empty string) if unset.
 */
-function getInput$1(name, options) {
-	const value = getInput(name.replaceAll("-", "_"), options);
+function getInput(name, options) {
+	const value = getInput$1(name.replaceAll("-", "_"), options);
 	if (value.length > 0) return value;
-	return getInput(name, options);
+	return getInput$1(name, options);
 }
-__name(getInput$1, "getInput");
 function getInputBool(name, options) {
-	const normalized = getInput$1(name, options).trim().toLowerCase();
+	const normalized = getInput(name, options).trim().toLowerCase();
 	return normalized === "true" || normalized === "1";
 }
 // src/schema.ts
@@ -61283,11 +61277,11 @@ function parseArgsStringToArgv(value, env, file) {
 }
 // src/input.ts
 function get() {
-	let toolchain = getInput$1("toolchain");
+	let toolchain = getInput("toolchain");
 	if (toolchain.startsWith("+")) toolchain = toolchain.slice(1);
-	const workingDirectory = getInput$1("working-directory");
+	const workingDirectory = getInput("working-directory");
 	return {
-		args: parseArgsStringToArgv(getInput$1("args")),
+		args: parseArgsStringToArgv(getInput("args")),
 		useCross: getInputBool("use-cross"),
 		workingDirectory: workingDirectory === "" ? void 0 : workingDirectory,
 		toolchain: toolchain === "" ? void 0 : toolchain
