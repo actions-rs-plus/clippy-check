@@ -195,8 +195,8 @@ importers:
   .:
     dependencies:
       '@actions-rs-plus/core':
-        specifier: 0.11.2
-        version: 0.11.2(supports-color@7.2.0)
+        specifier: 0.11.3
+        version: 0.11.3(supports-color@7.2.0)
       '@actions/core':
         specifier: 3.0.1
         version: 3.0.1
@@ -273,9 +273,9 @@ importers:
 
 packages:
 
-  '@actions-rs-plus/core@0.11.2':
-    resolution: {integrity: sha512-G382MVd7gFNpeaUCCXTLgGKCdfJKAeMR5fZ+C3ZxWyKKtbOe0cbQHlDX8f1CYSGwtkF5TnPU0WY2C0W4TkPOWA==}
-    engines: {node: 24.22.2}
+  '@actions-rs-plus/core@0.11.3':
+    resolution: {integrity: sha512-YCTsX5niWhfxmzNQUNkr2wxGl02WT8AbKLnpvugAY9y7E70zSu8umsu8I/xQi5ljDpggrgB6UNngWlmEFW6/yQ==}
+    engines: {node: 24.23.0}
 
   '@actions/cache@6.3.0':
     resolution: {integrity: sha512-SJKaVMqTgetQgJF0wifi5N2+2mffCLy/D4w/3sJtRanBBGECdi1/OD0wswyLVmqEmPbYB/rVJk41Qn/xEbFjAw==}
@@ -1992,7 +1992,7 @@ packages:
 
 snapshots:
 
-  '@actions-rs-plus/core@0.11.2(supports-color@7.2.0)':
+  '@actions-rs-plus/core@0.11.3(supports-color@7.2.0)':
     dependencies:
       '@actions/cache': 6.3.0(supports-color@7.2.0)
       '@actions/core': 3.0.1
