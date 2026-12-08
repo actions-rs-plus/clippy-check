@@ -20,7 +20,7 @@ vi.setConfig({ testTimeout: 1000 });
 /**
  * Builds an `exec` mock that answers the three `-V` probes `buildContext` makes.
  *
- * @param {string} toolchain The toolchain `run` is invoked with, or `undefined` for the default one.
+ * @param {string} toolchain - The toolchain `run` is invoked with, or `undefined` for the default one.
  * @returns {exec.ExecOptions} A mock implementation for `@actions/exec`'s `exec`.
  */
 function mockVersionProbes(toolchain?: string): typeof exec.exec {
