@@ -126,7 +126,7 @@ export class OutputParser {
      *
      * https://docs.github.com/en/rest/checks/runs#create-a-check-run
      *
-     * @param {CompilerMessage} contents A cargo `compiler-message`.
+     * @param {CompilerMessage} contents - A cargo `compiler-message`.
      * @returns {AnnotationWithMessageAndLevel[]} One annotation per primary span, or a single span-less annotation.
      */
     private makeAnnotations(contents: CompilerMessage): AnnotationWithMessageAndLevel[] {
