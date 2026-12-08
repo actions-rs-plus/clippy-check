@@ -20318,7 +20318,7 @@ function startGroup(name) {
 function endGroup() {
 	issue("endgroup");
 }
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/base-program.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/base-program.js
 var BaseProgram = class {
 	path;
 	constructor(path) {
@@ -60855,7 +60855,7 @@ function saveCacheV2(paths_1, key_1, options_1) {
 		return cacheId;
 	});
 }
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/crates.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/crates.js
 async function resolveVersion(crate) {
 	const url = `https://crates.io/api/v1/crates/${crate}`;
 	const response = await new HttpClient("@actions-rs-plus (https://github.com/actions-rs-plus/)").getJson(url);
@@ -60864,7 +60864,7 @@ async function resolveVersion(crate) {
 	if (response.result.crate?.newest_version === void 0) throw new Error(`Unable to fetch latest crate version of "${crate}"`);
 	return response.result.crate.newest_version;
 }
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cargo.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cargo.js
 var Cargo = class Cargo extends BaseProgram {
 	constructor(pathToCargo) {
 		super(pathToCargo);
@@ -60882,8 +60882,8 @@ var Cargo = class Cargo extends BaseProgram {
 	/**
 	* Find the cargo sub-command or install it
 	*
-	* @param {string} program The program to install (e.g. `cross`)
-	* @param {string} version The version to install (e.g. `1.2.3`). Defaults to `latest` when omitted.
+	* @param {string} program - The program to install (e.g. `cross`)
+	* @param {string} version - The version to install (e.g. `1.2.3`). Defaults to `latest` when omitted.
 	* @returns {Promise<string>} `program`, verbatim.
 	*/
 	async findOrInstall(program, version) {
@@ -60924,10 +60924,10 @@ var Cargo = class Cargo extends BaseProgram {
 	* Path to the installed program. As the $PATH should be already tuned properly at this point, returned value at the
 	* moment is simply equal to the `program` argument.
 	*
-	* @param {string} program The program to install (e.g. `cross`)
-	* @param {string} version The version to install (e.g. `1.2.3`). Defaults to `latest` when omitted.
-	* @param {string} primaryKey An explicit key for restoring the cache. Lookup is done with prefix matching.
-	* @param {string[]} restoreKeys An optional ordered list of keys to use for restoring the cache if no cache hit
+	* @param {string} program - The program to install (e.g. `cross`)
+	* @param {string} version - The version to install (e.g. `1.2.3`). Defaults to `latest` when omitted.
+	* @param {string} primaryKey - An explicit key for restoring the cache. Lookup is done with prefix matching.
+	* @param {string[]} restoreKeys - An optional ordered list of keys to use for restoring the cache if no cache hit
 	*   occurred for primaryKey
 	* @returns {Promise<string>} `program`, verbatim.
 	*/
@@ -60958,7 +60958,7 @@ var Cargo = class Cargo extends BaseProgram {
 		return result;
 	}
 };
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cross.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cross.js
 var Cross = class Cross extends BaseProgram {
 	constructor(path) {
 		super(path);
@@ -60987,7 +60987,7 @@ var Cross = class Cross extends BaseProgram {
 		}
 	}
 };
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.3_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/input.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/input.js
 /**
 * Workaround for a GitHub weird input naming.
 *
@@ -60995,8 +60995,8 @@ var Cross = class Cross extends BaseProgram {
 * Here we are trying to get proper name `INPUT_NO_DEFAULT_FEATURES` first, and if it does not exist, trying the
 * `INPUT_NO-DEFAULT-FEATURES`.
 *
-* @param {string} name Input name, e.g. `ALL-FEATURES`.
-* @param {string} options Status of the check, optional.
+* @param {string} name - Input name, e.g. `ALL-FEATURES`.
+* @param {string} options - Status of the check, optional.
 * @returns {string} Value from the input set, or `""` (empty string) if unset.
 */
 function getInput(name, options) {
