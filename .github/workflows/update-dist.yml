@@ -117,7 +117,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add dist/
-          git commit --message 'chore(deps): rebuild `dist/`'
+          git commit --message "chore(deps): rebuild \`dist/\`"
 
           # If Renovate pushes after the checkout, this push fails, and the run for the new commit builds dist/ again
           git push origin "HEAD:refs/heads/${HEAD_REF}"
