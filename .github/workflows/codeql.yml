@@ -11,13 +11,21 @@ on:
   schedule:
     - cron: "32 23 * * 5"
 
+concurrency:
+  group: "${{ github.workflow }} @ ${{ github.ref_name }}"
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
     runs-on: ${{ (matrix.language == 'swift' && 'macos-26') || 'ubuntu-26.04' }}
     permissions:
-      # required for all workflows
-      security-events: write
+      actions: read # github/codeql-action reads the workflow run, necessary in private repos
+      contents: read
+      security-events: write # github/codeql-action uploads the analysis
 
     strategy:
       fail-fast: false
@@ -36,6 +44,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           show-progress: false
 
       - name: Initialize CodeQL
