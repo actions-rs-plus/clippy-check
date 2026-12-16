@@ -78,12 +78,7 @@ jobs:
     needs:
       - warm-up-cache
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-          show-progress: false
-          token: ${{ secrets.TOKEN_TO_TRIGGER_SUBSEQUENT_WORKFLOWS }}
+      - *checkout
 
       - *install_pnpm
 
@@ -102,38 +97,11 @@ jobs:
 
       - name: Compare the expected and actual dist/ directories
         id: diff
-        env:
-          # for gh-cli
-          GH_TOKEN: ${{ secrets.TOKEN_TO_TRIGGER_SUBSEQUENT_WORKFLOWS }}
         run: |
           if [ "$(git diff --ignore-space-at-eol dist/ | wc -l)" -gt "0" ]; then
-            PR_NUMBER="${{ github.event.pull_request.number }}"
-            BRANCH="dist-updated-${PR_NUMBER}"
-
-            echo "Detected uncommitted changes after build. Checking in changes on branch: ${BRANCH}"
-            git checkout -b ${BRANCH}
-
-            echo "Please see the artifacts of this build for the changes"
             git diff > diff.txt
 
-            echo "Creating commit with changes"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-            echo "Committing changes in dist/"
-            git add dist/
-            git commit --message "chore: commiting changes in dist/. See #${PR_NUMBER}"
-
-            # Remove GitHub's merging the tip of dist-updated branch into main's commit
-            # it's not needed as we require a branch to up-to-date with main
-            git rebase origin/main --autosquash
-
-            echo "Pushing branch"
-            git push --force --set-upstream origin HEAD
-
-            echo "Creating PR"
-            gh pr create --base main --head ${BRANCH} --title "chore(deps): rebuilding because files in dist have updated" --fill
-
+            echo "::error title=dist/ is out of date::Run pnpm run build and commit dist/. On a Renovate PR, dist/ is committed by the Update dist workflow."
             exit 1
           fi
 

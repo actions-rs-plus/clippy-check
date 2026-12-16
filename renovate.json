@@ -5,6 +5,9 @@
         "github>kristof-mattei/renovate-config//node/groupOxcPackages"
     ],
     "forkProcessing": "enabled",
+    "gitIgnoredAuthors": [
+        "41898282+github-actions[bot]@users.noreply.github.com"
+    ],
     "packageRules": [
         {
             "description": "Updates of `@actions-rs-plus/*` (our own org) have no minimum release age, the same as `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`",
