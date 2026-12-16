@@ -219,9 +219,6 @@ importers:
       '@types/node':
         specifier: 24.19.5
         version: 24.19.5
-      '@types/semver':
-        specifier: 7.8.0
-        version: 7.8.0
       '@types/source-map-support':
         specifier: 0.5.10
         version: 0.5.10
@@ -255,9 +252,6 @@ importers:
       oxlint-tsgolint:
         specifier: 7.0.2009
         version: 7.0.2009
-      semver:
-        specifier: 7.8.6
-        version: 7.8.6
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -935,9 +929,6 @@ packages:
 
   '@types/node@24.19.5':
     resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
-
-  '@types/semver@7.8.0':
-    resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
 
   '@types/source-map-support@0.5.10':
     resolution: {integrity: sha512-tgVP2H469x9zq34Z0m/fgPewGhg/MLClalNOiPIzQlXrSS2YrKu/xCdSCKnEDwkFha51VKEKB6A9wW26/ZNwzA==}
@@ -2576,8 +2567,6 @@ snapshots:
   '@types/node@24.19.5':
     dependencies:
       undici-types: 7.24.6
-
-  '@types/semver@7.8.0': {}
 
   '@types/source-map-support@0.5.10':
     dependencies:
