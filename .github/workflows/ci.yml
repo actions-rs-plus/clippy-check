@@ -28,14 +28,16 @@ jobs:
     runs-on: ubuntu-26.04
     if: ${{ !startsWith(github.head_ref, 'release/') }}
     permissions:
-      pull-requests: read
+      contents: read
+      pull-requests: read # dorny/paths-filter reads the PR's changed files
     outputs:
       code: ${{ steps.filter.outputs.code }}
     steps:
-      - &checkout
-        name: Checkout
+      - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
+          # On a push, dorny/paths-filter fetches the previous commit with the persisted credentials
+          persist-credentials: true
           show-progress: false
 
       - name: Check if we actually made changes
@@ -49,7 +51,12 @@ jobs:
     runs-on: ubuntu-26.04
     if: ${{ !startsWith(github.head_ref, 'release/') }}
     steps:
-      - *checkout
+      - &checkout
+        name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          show-progress: false
 
       - &install_pnpm
         name: Install pnpm
@@ -74,7 +81,7 @@ jobs:
     if: ${{ !startsWith(github.head_ref, 'release/') }}
     permissions:
       contents: read
-      id-token: write
+      id-token: write # @codecov/vite-plugin authenticates over OIDC
     needs:
       - warm-up-cache
     steps:
@@ -144,11 +151,11 @@ jobs:
     needs:
       - warm-up-cache
     permissions:
-      checks: write
+      checks: write # publish-unit-test-result-action creates a check run
       contents: read
-      code-quality: write
-      id-token: write
-      pull-requests: write
+      code-quality: write # actions/upload-code-coverage uploads the coverage report
+      id-token: write # codecov-action authenticates over OIDC
+      pull-requests: write # publish-unit-test-result-action comments the test summary
     steps:
       - *checkout
 

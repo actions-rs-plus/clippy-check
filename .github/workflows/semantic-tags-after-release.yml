@@ -10,11 +10,14 @@ on:
       - released
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   move-git-tags:
+    name: Move the semantic tags
     runs-on: ubuntu-26.04
+    permissions:
+      contents: write # delete and create the major and minor tags
     environment:
       name: github-marketplace
       url: https://github.com/${{ github.repository }}/releases/tag/${{ github.ref_name }}
@@ -22,6 +25,7 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           show-progress: false
 
       - name: Install pnpm
@@ -31,8 +35,8 @@ jobs:
         uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          # This job has `contents: write`, so it does not restore a cache that another workflow wrote
+          package-manager-cache: false
 
       - name: Download dependencies
         shell: bash
