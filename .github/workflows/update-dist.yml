@@ -87,10 +87,12 @@ jobs:
     # This job gets the token, so it must not run code from the PR. The build job runs that code.
     if: ${{ needs.build.outputs.changed == 'true' }}
     steps:
+      # zizmor: ignore[artipacked] the dist/ commit is pushed with this credential, see the commit and push step
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: true
           show-progress: false
           # A push with GITHUB_TOKEN does not start the CI workflow for the new commit
           token: ${{ secrets.TOKEN_TO_TRIGGER_SUBSEQUENT_WORKFLOWS }}
@@ -117,7 +119,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add dist/
-          git commit --message 'chore(deps): rebuild `dist/`'
+          git commit --message "chore(deps): rebuild \`dist/\`"
 
           # If Renovate pushes after the checkout, this push fails, and the run for the new commit builds dist/ again
           git push origin "HEAD:refs/heads/${HEAD_REF}"
