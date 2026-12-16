@@ -22,27 +22,6 @@ jobs:
       name: github-marketplace
       url: https://github.com/${{ github.repository }}/releases/tag/${{ github.ref_name }}
     steps:
-      - name: Check out repo
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          show-progress: false
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6.1.1
-
-      - name: Set up node
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: package.json
-          # This job has `contents: write`, so it does not restore a cache that another workflow wrote
-          package-manager-cache: false
-
-      - name: Download dependencies
-        shell: bash
-        run: |
-          pnpm install --frozen-lockfile
-
       - name: Split the incoming tag into major, minor and patch
         uses: actions/github-script@v9.0.0
         env:
@@ -51,22 +30,24 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const semver = require("semver");
+            const parsed = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(process.env.TAGNAME);
 
-            // parse our version
-            let parsed = semver.parse(process.env.TAGNAME);
+            if (parsed === null) {
+                core.setFailed(`The tag ${process.env.TAGNAME} is not v<major>.<minor>.<patch>.`);
+                return;
+            }
 
-            core.exportVariable("MAJOR", parsed.major);
-            core.exportVariable("MINOR", parsed.minor);
-            core.exportVariable("PATCH", parsed.patch);
+            const [, major, minor, patch] = parsed;
+
+            core.exportVariable("MAJOR", major);
+            core.exportVariable("MINOR", minor);
+            core.exportVariable("PATCH", patch);
 
       - name: Move v${{ env.MAJOR }} and v${{ env.MAJOR }}.${{ env.MINOR }} tags
         uses: actions/github-script@v9.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const { serializeError } = core.isDebug() ? require("serialize-error") : { serializeError: () => {} };
-
             const tagsToMove = [
                 // the tag of this release, it already exists
                 // `v${process.env.MAJOR}.${process.env.MINOR}.${process.env.PATCH}`,
@@ -92,7 +73,7 @@ jobs:
                     core.info(`Deleted ${tag}.`);
                 } catch (e) {
                     core.info(`The tag ${tag} doesn't exist yet, that's OK, it happens on new versions.`);
-                    core.debug(serializeError(e));
+                    core.debug(String(e));
                 }
 
                 try {
@@ -109,7 +90,7 @@ jobs:
 
                 } catch (e) {
                     core.setFailed(`Failed to create tag ${tag}.`);
-                    core.debug(serializeError(e));
+                    core.debug(String(e));
                 }
             }
 
