@@ -4,5 +4,12 @@
         "github>kristof-mattei/renovate-config",
         "github>kristof-mattei/renovate-config//node/groupOxcPackages"
     ],
-    "forkProcessing": "enabled"
+    "forkProcessing": "enabled",
+    "packageRules": [
+        {
+            "description": "Updates of `@actions-rs-plus/*` (our own org) have no minimum release age, the same as `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`",
+            "matchPackageNames": ["@actions-rs-plus/**"],
+            "minimumReleaseAge": null
+        }
+    ]
 }
