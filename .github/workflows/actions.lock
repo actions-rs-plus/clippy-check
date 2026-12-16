@@ -49,6 +49,9 @@ workflows:
     '.github/workflows/verify-changelog-selection.yml':
         - 'actions/checkout@v7.0.1'
         - 'taiki-e/install-action@v2.91.3'
+    '.github/workflows/zizmor.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'taiki-e/install-action@v2.91.3'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
