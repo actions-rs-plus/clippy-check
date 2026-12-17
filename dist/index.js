@@ -20316,7 +20316,7 @@ function startGroup(name) {
 function endGroup() {
 	issue("endgroup");
 }
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/base-program.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.5_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/base-program.js
 var BaseProgram = class {
 	path;
 	constructor(path) {
@@ -60924,7 +60924,7 @@ function saveCacheV2(paths_1, key_1, options_1) {
 		return cacheId;
 	});
 }
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/crates.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.5_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/crates.js
 async function resolveVersion(crate) {
 	const url = `https://crates.io/api/v1/crates/${crate}`;
 	const response = await new HttpClient("@actions-rs-plus (https://github.com/actions-rs-plus/)").getJson(url);
@@ -60933,7 +60933,7 @@ async function resolveVersion(crate) {
 	if (response.result.crate?.newest_version === void 0) throw new Error(`Unable to fetch latest crate version of "${crate}"`);
 	return response.result.crate.newest_version;
 }
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cargo.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.5_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cargo.js
 var Cargo = class Cargo extends BaseProgram {
 	constructor(pathToCargo) {
 		super(pathToCargo);
@@ -61020,14 +61020,14 @@ var Cargo = class Cargo extends BaseProgram {
 		} catch (error) {
 			if (Error.isError(error)) {
 				if (error.name === ValidationError.name) throw error;
-				if (error.name === ReserveCacheError.name) warning(error.message);
+				warning(error.message);
 			} else if (typeof error === "string") warning(error);
 			else throw error;
 		}
 		return result;
 	}
 };
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cross.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.5_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/commands/cross.js
 var Cross = class Cross extends BaseProgram {
 	constructor(path) {
 		super(path);
@@ -61056,7 +61056,7 @@ var Cross = class Cross extends BaseProgram {
 		}
 	}
 };
-// node_modules/.pnpm/@actions-rs-plus+core@0.11.4_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/input.js
+// node_modules/.pnpm/@actions-rs-plus+core@0.11.5_supports-color@7.2.0/node_modules/@actions-rs-plus/core/dist/input.js
 /**
 * Workaround for a GitHub weird input naming.
 *
