@@ -191,7 +191,7 @@ jobs:
               label: code-coverage
 
           - name: Upload test results (to Codecov.io)
-            uses: codecov/codecov-action@v7.1.1
+            uses: codecov/codecov-action@v7.2.0
             with:
               disable_search: true
               disable_telem: true
@@ -203,7 +203,7 @@ jobs:
 
       # the two Codecov.io uploads fail when run in parallel
       - name: Upload coverage results (to Codecov.io)
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           disable_search: true
           disable_telem: true
