@@ -198,8 +198,7 @@ var require_base64_vlq = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var strLen = aStr.length;
 		var result = 0;
 		var shift = 0;
-		var continuation;
-		var digit;
+		var continuation, digit;
 		do {
 			if (aIndex >= strLen) throw new Error("Expected more digits in base 64 VLQ value.");
 			digit = base64.decode(aStr.charCodeAt(aIndex++));
@@ -1362,11 +1361,7 @@ var require_source_map_consumer = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var temp = {};
 		var originalMappings = [];
 		var generatedMappings = [];
-		var mapping;
-		var str;
-		var segment;
-		var end;
-		var value;
+		var mapping, str, segment, end, value;
 		while (index < length) if (aStr.charAt(index) === ";") {
 			generatedLine++;
 			index++;
@@ -1852,8 +1847,7 @@ var require_source_node = /* @__PURE__ */ __commonJSMin(((exports) => {
 				return remainingLinesIndex < remainingLines.length ? remainingLines[remainingLinesIndex++] : void 0;
 			}
 		};
-		var lastGeneratedLine = 1;
-		var lastGeneratedColumn = 0;
+		var lastGeneratedLine = 1, lastGeneratedColumn = 0;
 		var lastMapping = null;
 		aSourceMapConsumer.eachMapping(function(mapping) {
 			if (lastMapping !== null) {
@@ -2230,8 +2224,7 @@ var require_buffer_from = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		} catch (e) {}
 		fileData = retrieveFile(source);
 		var re = /(?:\/\/[@#][\s]*sourceMappingURL=([^\s'"]+)[\s]*$)|(?:\/\*[@#][\s]*sourceMappingURL=([^\s*'"]+)[\s]*(?:\*\/)[\s]*$)/gm;
-		var lastMatch;
-		var match;
+		var lastMatch, match;
 		while (match = re.exec(fileData)) lastMatch = match;
 		if (!lastMatch) return null;
 		return lastMatch[1];
@@ -5390,30 +5383,30 @@ var require_llhttp_simd_wasm = /* @__PURE__ */ __commonJSMin(((exports, module) 
 }));
 // node_modules/.pnpm/undici@6.29.2/node_modules/undici/lib/web/fetch/constants.js
 var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var corsSafeListedMethods = [
+	var corsSafeListedMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"POST"
-	];
+	]);
 	var corsSafeListedMethodsSet = new Set(corsSafeListedMethods);
-	var nullBodyStatus = [
+	var nullBodyStatus = /** @type {const} */ ([
 		101,
 		204,
 		205,
 		304
-	];
-	var redirectStatus = [
+	]);
+	var redirectStatus = /** @type {const} */ ([
 		301,
 		302,
 		303,
 		307,
 		308
-	];
+	]);
 	var redirectStatusSet = new Set(redirectStatus);
 	/**
 	* @see https://fetch.spec.whatwg.org/#block-bad-port
 	*/
-	var badPorts = [
+	var badPorts = /** @type {const} */ ([
 		"1",
 		"7",
 		"9",
@@ -5496,12 +5489,12 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"6679",
 		"6697",
 		"10080"
-	];
+	]);
 	var badPortsSet = new Set(badPorts);
 	/**
 	* @see https://w3c.github.io/webappsec-referrer-policy/#referrer-policies
 	*/
-	var referrerPolicy = [
+	var referrerPolicy = /** @type {const} */ ([
 		"",
 		"no-referrer",
 		"no-referrer-when-downgrade",
@@ -5511,63 +5504,63 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"origin-when-cross-origin",
 		"strict-origin-when-cross-origin",
 		"unsafe-url"
-	];
+	]);
 	var referrerPolicySet = new Set(referrerPolicy);
-	var requestRedirect = [
+	var requestRedirect = /** @type {const} */ ([
 		"follow",
 		"manual",
 		"error"
-	];
-	var safeMethods = [
+	]);
+	var safeMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"OPTIONS",
 		"TRACE"
-	];
+	]);
 	var safeMethodsSet = new Set(safeMethods);
-	var requestMode = [
+	var requestMode = /** @type {const} */ ([
 		"navigate",
 		"same-origin",
 		"no-cors",
 		"cors"
-	];
-	var requestCredentials = [
+	]);
+	var requestCredentials = /** @type {const} */ ([
 		"omit",
 		"same-origin",
 		"include"
-	];
-	var requestCache = [
+	]);
+	var requestCache = /** @type {const} */ ([
 		"default",
 		"no-store",
 		"reload",
 		"no-cache",
 		"force-cache",
 		"only-if-cached"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#request-body-header-name
 	*/
-	var requestBodyHeader = [
+	var requestBodyHeader = /** @type {const} */ ([
 		"content-encoding",
 		"content-language",
 		"content-location",
 		"content-type",
 		"content-length"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#enumdef-requestduplex
 	*/
-	var requestDuplex = ["half"];
+	var requestDuplex = /** @type {const} */ (["half"]);
 	/**
 	* @see http://fetch.spec.whatwg.org/#forbidden-method
 	*/
-	var forbiddenMethods = [
+	var forbiddenMethods = /** @type {const} */ ([
 		"CONNECT",
 		"TRACE",
 		"TRACK"
-	];
+	]);
 	var forbiddenMethodsSet = new Set(forbiddenMethods);
-	var subresource = [
+	var subresource = /** @type {const} */ ([
 		"audio",
 		"audioworklet",
 		"font",
@@ -5580,7 +5573,7 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"video",
 		"xslt",
 		""
-	];
+	]);
 	module.exports = {
 		subresource,
 		forbiddenMethods,
@@ -6307,6 +6300,7 @@ var require_util$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			"sha512"
 		];
 		supportedHashes = crypto.getHashes().filter((hash) => possibleRelevantHashes.includes(hash));
+		/* c8 ignore next 3 */
 	} catch {}
 	function responseURL(response) {
 		const urlList = response.urlList;
@@ -16831,6 +16825,7 @@ var require_frame = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var bufIdx = BUFFER_SIZE;
 	try {
 		crypto = __require("node:crypto");
+		/* c8 ignore next 3 */
 	} catch {
 		crypto = { randomFillSync: function randomFillSync(buffer, _offset, _size) {
 			for (let i = 0; i < buffer.length; ++i) buffer[i] = Math.random() * 255 | 0;
@@ -16908,6 +16903,7 @@ var require_connection = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var crypto;
 	try {
 		crypto = __require("node:crypto");
+		/* c8 ignore next 3 */
 	} catch {}
 	/**
 	* @see https://websockets.spec.whatwg.org/#concept-websocket-establish
@@ -20525,11 +20521,7 @@ function partialMatch(patterns, itemPath) {
 }
 // node_modules/.pnpm/balanced-match@4.0.4/node_modules/balanced-match/dist/esm/index.js
 var range$1 = /* @__PURE__ */ __name((a, b, str) => {
-	let begs;
-	let beg;
-	let left;
-	let right = void 0;
-	let result;
+	let begs, beg, left, right = void 0, result;
 	let ai = str.indexOf(a);
 	let bi = str.indexOf(b, ai + 1);
 	let i = ai;
@@ -20963,6 +20955,7 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, budget, isTo
 					masked = masked.slice(m.end + 1);
 					continue;
 				}
+				/* c8 ignore stop */
 			}
 			let dropsEmpties = dropEmpties && !m.post.length && !pre;
 			for (let d = 0; dropsEmpties && d < acc.length; d++) if (acc[d]) dropsEmpties = false;
@@ -21398,7 +21391,9 @@ var AST = class {
 				continue;
 			}
 			/* c8 ignore stop */
-			if (!opt.noext && isExtglobType(c) && str.charAt(i) === "(" && (extDepth <= maxDepth || ast && ast.#canAdoptType(c))) {
+			if (!opt.noext && isExtglobType(c) && str.charAt(i) === "(" && 
+			/* c8 ignore start - the maxDepth is sufficient here */
+			(extDepth <= maxDepth || ast && ast.#canAdoptType(c))) {
 				const depthAdd = ast && ast.#canAdoptType(c) ? 0 : 1;
 				part.push(acc);
 				acc = "";
@@ -22178,6 +22173,7 @@ var Minimatch = class {
 		if (fi === fl && pi === pl) return true;
 		else if (fi === fl) return partial;
 		else if (pi === pl) return fi === fl - 1 && file[fi] === "";
+		/* c8 ignore start */
 		else throw new Error("wtf?");
 		/* c8 ignore stop */
 	}
@@ -22242,6 +22238,7 @@ var Minimatch = class {
 		if (this.negate) re = "^(?!" + re + ").+$";
 		try {
 			this.regexp = new RegExp(re, [...flags].join(""));
+			/* c8 ignore start */
 		} catch {
 			this.regexp = false;
 		}
@@ -22520,8 +22517,7 @@ var __awaiter$10 = (0, function(thisArg, _arguments, P, generator) {
 });
 var __asyncValues$2 = (0, function(o) {
 	if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-	var m = o[Symbol.asyncIterator];
-	var i;
+	var m = o[Symbol.asyncIterator], i;
 	return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
 		return this;
 	}, i);
@@ -22546,9 +22542,7 @@ var __await = (0, function(v) {
 });
 var __asyncGenerator = (0, function(thisArg, _arguments, generator) {
 	if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-	var g = generator.apply(thisArg, _arguments || []);
-	var i;
-	var q = [];
+	var g = generator.apply(thisArg, _arguments || []), i, q = [];
 	return i = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
 		return this;
 	}, i;
@@ -22604,10 +22598,7 @@ var DefaultGlobber = class DefaultGlobber {
 	}
 	glob() {
 		return __awaiter$10(this, void 0, void 0, function* () {
-			var _a;
-			var e_1;
-			var _b;
-			var _c;
+			var _a, e_1, _b, _c;
 			const result = [];
 			try {
 				for (var _d = true, _e = __asyncValues$2(this.globGenerator()), _f; _f = yield _e.next(), _a = _f.done, !_a; _d = true) {
@@ -24218,11 +24209,7 @@ var require_outside = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var outside = (version, range, hilo, options) => {
 		version = new SemVer(version, options);
 		range = new Range(range, options);
-		let gtfn;
-		let ltefn;
-		let ltfn;
-		let comp;
-		let ecomp;
+		let gtfn, ltefn, ltfn, comp, ecomp;
 		switch (hilo) {
 			case ">":
 				gtfn = gt;
@@ -24347,8 +24334,7 @@ var require_subset = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			else dom = minimumVersion;
 		}
 		const eqSet = /* @__PURE__ */ new Set();
-		let gt;
-		let lt;
+		let gt, lt;
 		for (const c of sub) if (c.operator === ">" || c.operator === ">=") gt = higherGT(gt, c, options);
 		else if (c.operator === "<" || c.operator === "<=") lt = lowerLT(lt, c, options);
 		else eqSet.add(c.semver);
@@ -24365,10 +24351,8 @@ var require_subset = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			for (const c of dom) if (!satisfies(eq, String(c), options)) return false;
 			return true;
 		}
-		let higher;
-		let lower;
-		let hasDomLT;
-		let hasDomGT;
+		let higher, lower;
+		let hasDomLT, hasDomGT;
 		let needDomLTPre = lt && !options.includePrerelease && lt.semver.prerelease.length ? lt.semver : false;
 		let needDomGTPre = gt && !options.includePrerelease && gt.semver.prerelease.length ? gt.semver : false;
 		if (needDomLTPre && needDomLTPre.prerelease.length === 1 && lt.operator === "<" && needDomLTPre.prerelease[0] === 0) needDomLTPre = false;
@@ -24523,8 +24507,7 @@ var __awaiter$7 = (0, function(thisArg, _arguments, P, generator) {
 });
 var __asyncValues = (0, function(o) {
 	if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-	var m = o[Symbol.asyncIterator];
-	var i;
+	var m = o[Symbol.asyncIterator], i;
 	return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
 		return this;
 	}, i);
@@ -24566,10 +24549,7 @@ function getArchiveFileSizeInBytes(filePath) {
 }
 function resolvePaths(patterns) {
 	return __awaiter$7(this, void 0, void 0, function* () {
-		var _a;
-		var e_1;
-		var _b;
-		var _c;
+		var _a, e_1, _b, _c;
 		var _d;
 		const paths = [];
 		const workspace = (_d = process.env["GITHUB_WORKSPACE"]) !== null && _d !== void 0 ? _d : process.cwd();
@@ -31195,7 +31175,10 @@ function convertHttpClient(requestPolicyClient) {
 	} };
 }
 // node_modules/.pnpm/fast-xml-parser@5.12.1/node_modules/fast-xml-parser/src/util.js
-var regexName = /* @__PURE__ */ new RegExp("^[:A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.\\d\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$");
+var nameStartChar = ":A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD";
+var nameChar = nameStartChar + "\\-.\\d\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
+var nameRegexp = "[" + nameStartChar + "][" + nameChar + "]*";
+var regexName = new RegExp("^" + nameRegexp + "$");
 function getAllMatches(string, regex) {
 	const matches = [];
 	let match = regex.exec(string);
@@ -32317,8 +32300,7 @@ var DocTypeReader = class {
 		if (xmlData[i + 3] === "O" && xmlData[i + 4] === "C" && xmlData[i + 5] === "T" && xmlData[i + 6] === "Y" && xmlData[i + 7] === "P" && xmlData[i + 8] === "E") {
 			i = i + 9;
 			let angleBracketsCount = 1;
-			let hasBody = false;
-			let comment = false;
+			let hasBody = false, comment = false;
 			let quoteChar = null;
 			let exp = "";
 			for (; i < xmlData.length; i++) {
@@ -32335,8 +32317,7 @@ var DocTypeReader = class {
 				if (xmlData[i] === "<" && !comment) {
 					if (hasBody && hasSeq(xmlData, "!ENTITY", i)) {
 						i += 7;
-						let entityName;
-						let val;
+						let entityName, val;
 						[entityName, val, i] = this.readEntityExp(xmlData, i + 1, this.suppressValidationErr);
 						if (val.indexOf("&") === -1) {
 							if (this.options.enabled !== false && this.options.maxEntityCount != null && entityCount >= this.options.maxEntityCount) throw new Error(`Entity count (${entityCount + 1}) exceeds maximum allowed (${this.options.maxEntityCount})`);
@@ -36089,11 +36070,7 @@ var PooledBuffer = class {
 	*/
 	fill(buffers, totalLength) {
 		this._size = Math.min(this.capacity, totalLength);
-		let i = 0;
-		let j = 0;
-		let targetOffset = 0;
-		let sourceOffset = 0;
-		let totalCopiedNum = 0;
+		let i = 0, j = 0, targetOffset = 0, sourceOffset = 0, totalCopiedNum = 0;
 		while (totalCopiedNum < this._size) {
 			const source = buffers[i];
 			const target = this.buffers[j];
@@ -36487,7 +36464,15 @@ var BaseRequestPolicy = class {
 	/**
 	* The main method to implement that manipulates a request/response.
 	*/
-	constructor(_nextPolicy, _options) {
+	constructor(
+	/**
+	* The next policy in the pipeline. Each policy is responsible for executing the next one if the request is to continue through the pipeline.
+	*/
+	_nextPolicy, 
+	/**
+	* The options that can be passed to a given request policy.
+	*/
+	_options) {
 		this._nextPolicy = _nextPolicy;
 		this._options = _options;
 	}
@@ -51984,9 +51969,7 @@ var AvroParser = class AvroParser {
 	static async readZigZagLong(stream, options = {}) {
 		let zigZagEncoded = 0;
 		let significanceInBit = 0;
-		let byte;
-		let haveMoreByte;
-		let significanceInFloat;
+		let byte, haveMoreByte, significanceInFloat;
 		do {
 			byte = await AvroParser.readByte(stream, options);
 			haveMoreByte = byte & 128;
@@ -57130,11 +57113,7 @@ function base64decode(base64Str) {
 	let es = base64Str.length * 3 / 4;
 	if (base64Str[base64Str.length - 2] == "=") es -= 2;
 	else if (base64Str[base64Str.length - 1] == "=") es -= 1;
-	let bytes = new Uint8Array(es);
-	let bytePos = 0;
-	let groupPos = 0;
-	let b;
-	let p = 0;
+	let bytes = new Uint8Array(es), bytePos = 0, groupPos = 0, b, p = 0;
 	for (let i = 0; i < base64Str.length; i++) {
 		b = decTable[base64Str.charCodeAt(i)];
 		if (b === void 0) switch (base64Str[i]) {
@@ -57174,10 +57153,7 @@ function base64decode(base64Str) {
 * Does not insert newlines.
 */
 function base64encode(bytes) {
-	let base64 = "";
-	let groupPos = 0;
-	let b;
-	let p = 0;
+	let base64 = "", groupPos = 0, b, p = 0;
 	for (let i = 0; i < bytes.length; i++) {
 		b = bytes[i];
 		switch (groupPos) {
@@ -57645,8 +57621,7 @@ var PbLong = class PbLong extends SharedPbLong {
 	* Invert all the bits and add one to the result.
 	*/
 	negate() {
-		let hi = ~this.hi;
-		let lo = this.lo;
+		let hi = ~this.hi, lo = this.lo;
 		if (lo) lo = ~lo + 1;
 		else hi += 1;
 		return new PbLong(lo, hi);
@@ -57707,9 +57682,7 @@ var BinaryReader = class {
 	* Reads a tag - field number and wire type.
 	*/
 	tag() {
-		let tag = this.uint32();
-		let fieldNo = tag >>> 3;
-		let wireType = tag & 7;
+		let tag = this.uint32(), fieldNo = tag >>> 3, wireType = tag & 7;
 		if (fieldNo <= 0 || wireType < 0 || wireType > 5) throw new Error("illegal tag: field no " + fieldNo + " wire type " + wireType);
 		return [fieldNo, wireType];
 	}
@@ -57848,11 +57821,7 @@ var BinaryReader = class {
 function assert(condition, msg) {
 	if (!condition) throw new Error(msg);
 }
-var FLOAT32_MAX = 34028234663852886e22;
-var FLOAT32_MIN = -34028234663852886e22;
-var UINT32_MAX = 0xffffffff;
-var INT32_MAX = 0x7fffffff;
-var INT32_MIN = -0x80000000;
+var FLOAT32_MAX = 34028234663852886e22, FLOAT32_MIN = -34028234663852886e22, UINT32_MAX = 0xffffffff, INT32_MAX = 0x7fffffff, INT32_MIN = -0x80000000;
 function assertInt32(arg) {
 	if (typeof arg !== "number") throw new Error("invalid int 32: " + typeof arg);
 	if (!Number.isInteger(arg) || arg > INT32_MAX || arg < INT32_MIN) throw new Error("invalid int 32: " + arg);
@@ -58072,8 +58041,7 @@ var BinaryWriter = class {
 	* Write a `sint64` value, a signed, zig-zag-encoded 64-bit varint.
 	*/
 	sint64(value) {
-		let long = PbLong.from(value);
-		let sign = long.hi >> 31;
+		let long = PbLong.from(value), sign = long.hi >> 31;
 		varint64write(long.lo << 1 ^ sign, (long.hi << 1 | long.lo >>> 31) ^ sign, this.buf);
 		return this;
 	}
@@ -58092,8 +58060,7 @@ var defaultsWrite = {
 	enumAsInteger: false,
 	useProtoFieldName: false,
 	prettySpaces: 0
-};
-var defaultsRead = { ignoreUnknownFields: false };
+}, defaultsRead = { ignoreUnknownFields: false };
 /**
 * Make options for reading JSON data from partial options.
 */
@@ -58238,10 +58205,7 @@ var RepeatType;
 * Turns PartialFieldInfo into FieldInfo.
 */
 function normalizeFieldInfo(field) {
-	var _a;
-	var _b;
-	var _c;
-	var _d;
+	var _a, _b, _c, _d;
 	field.localName = (_a = field.localName) !== null && _a !== void 0 ? _a : lowerCamelCase(field.name);
 	field.jsonName = (_b = field.jsonName) !== null && _b !== void 0 ? _b : lowerCamelCase(field.name);
 	field.repeat = (_c = field.repeat) !== null && _c !== void 0 ? _c : RepeatType.NO;
@@ -58294,9 +58258,7 @@ var ReflectionTypeCheck = class {
 	}
 	prepare() {
 		if (this.data) return;
-		const req = [];
-		const known = [];
-		const oneofs = [];
+		const req = [], known = [], oneofs = [];
 		for (let field of this.fields) if (field.oneof) {
 			if (!oneofs.includes(field.oneof)) {
 				oneofs.push(field.oneof);
@@ -58346,8 +58308,7 @@ var ReflectionTypeCheck = class {
 		if (depth < 0) return true;
 		if (message === null || message === void 0 || typeof message != "object") return false;
 		this.prepare();
-		let keys = Object.keys(message);
-		let data = this.data;
+		let keys = Object.keys(message), data = this.data;
 		if (keys.length < data.req.length || data.req.some((n) => !keys.includes(n))) return false;
 		if (!allowExcessProperties) {
 			if (keys.some((k) => !data.known.includes(k))) return false;
@@ -58704,8 +58665,7 @@ var ReflectionJsonWriter = class {
 	* Converts the message to a JSON object, based on the field descriptors.
 	*/
 	write(message, options) {
-		const json = {};
-		const source = message;
+		const json = {}, source = message;
 		for (const field of this.fields) {
 			if (!field.oneof) {
 				let jsonValue = this.field(field, source[field.localName], options);
@@ -58923,9 +58883,7 @@ var ReflectionBinaryReader = class {
 				if (u !== false) (u === true ? UnknownFieldHandler.onRead : u)(this.info.typeName, message, fieldNo, wireType, d);
 				continue;
 			}
-			let target = message;
-			let repeated = field.repeat;
-			let localName = field.localName;
+			let target = message, repeated = field.repeat, localName = field.localName;
 			if (field.oneof) {
 				target = target[field.oneof];
 				if (target.oneofKind !== localName) target = message[field.oneof] = { oneofKind: localName };
@@ -59042,10 +59000,7 @@ var ReflectionBinaryWriter = class {
 	write(message, writer, options) {
 		this.prepare();
 		for (const field of this.fields) {
-			let value;
-			let emitDefault;
-			let repeated = field.repeat;
-			let localName = field.localName;
+			let value, emitDefault, repeated = field.repeat, localName = field.localName;
 			if (field.oneof) {
 				const group = message[field.oneof];
 				if (group.oneofKind !== localName) continue;
@@ -59277,9 +59232,7 @@ function reflectionCreate(type) {
 * which appends repeated fields.
 */
 function reflectionMergePartial(info, target, source) {
-	let fieldValue;
-	let input = source;
-	let output;
+	let fieldValue, input = source, output;
 	for (let field of info.fields) {
 		let name = field.localName;
 		if (field.oneof) {
@@ -59535,9 +59488,7 @@ var MessageType = class {
 * Turns PartialMethodInfo into MethodInfo.
 */
 function normalizeMethodInfo(method, service) {
-	var _a;
-	var _b;
-	var _c;
+	var _a, _b, _c;
 	let m = method;
 	m.service = service;
 	m.localName = (_a = m.localName) !== null && _a !== void 0 ? _a : lowerCamelCase(m.name);
@@ -59583,8 +59534,7 @@ var CacheScope$Type = class extends MessageType {
 		return message;
 	}
 	internalBinaryRead(reader, length, options, target) {
-		let message = target !== null && target !== void 0 ? target : this.create();
-		let end = reader.pos + length;
+		let message = target !== null && target !== void 0 ? target : this.create(), end = reader.pos + length;
 		while (reader.pos < end) {
 			let [fieldNo, wireType] = reader.tag();
 			switch (fieldNo) {
@@ -59644,8 +59594,7 @@ var CacheMetadata$Type = class extends MessageType {
 		return message;
 	}
 	internalBinaryRead(reader, length, options, target) {
-		let message = target !== null && target !== void 0 ? target : this.create();
-		let end = reader.pos + length;
+		let message = target !== null && target !== void 0 ? target : this.create(), end = reader.pos + length;
 		while (reader.pos < end) {
 			let [fieldNo, wireType] = reader.tag();
 			switch (fieldNo) {
@@ -59713,8 +59662,7 @@ var CreateCacheEntryRequest$Type = class extends MessageType {
 		return message;
 	}
 	internalBinaryRead(reader, length, options, target) {
-		let message = target !== null && target !== void 0 ? target : this.create();
-		let end = reader.pos + length;
+		let message = target !== null && target !== void 0 ? target : this.create(), end = reader.pos + length;
 		while (reader.pos < end) {
 			let [fieldNo, wireType] = reader.tag();
 			switch (fieldNo) {
@@ -59786,8 +59734,7 @@ var CreateCacheEntryResponse$Type = class extends MessageType {
 		return message;
 	}
 	internalBinaryRead(reader, length, options, target) {
-		let message = target !== null && target !== void 0 ? target : this.create();
-		let end = reader.pos + length;
+		let message = target !== null && target !== void 0 ? target : this.create(), end = reader.pos + length;
 		while (reader.pos < end) {
 			let [fieldNo, wireType] = reader.tag();
 			switch (fieldNo) {
@@ -59865,8 +59812,7 @@ var FinalizeCacheEntryUploadRequest$Type = class extends MessageType {
 		return message;
 	}
 	internalBinaryRead(reader, length, options, target) {
-		let message = target !== null && target !== void 0 ? target : this.create();
-		let end = reader.pos + length;
+		let message = target !== null && target !== void 0 ? target : this.create(), end = reader.pos + length;
 		while (reader.pos < end) {
 			let [fieldNo, wireType] = reader.tag();
 			switch (fieldNo) {
@@ -59942,8 +59888,7 @@ var FinalizeCacheEntryUploadResponse$Type = class extends MessageType {
 		return message;
 	}
 	internalBinaryRead(reader, length, options, target) {
-		let message = target !== null && target !== void 0 ? target : this.create();
-		let end = reader.pos + length;
+		let message = target !== null && target !== void 0 ? target : this.create(), end = reader.pos + length;
 		while (reader.pos < end) {
 			let [fieldNo, wireType] = reader.tag();
 			switch (fieldNo) {
@@ -60022,8 +59967,7 @@ var GetCacheEntryDownloadURLRequest$Type = class extends MessageType {
 		return message;
 	}
 	internalBinaryRead(reader, length, options, target) {
-		let message = target !== null && target !== void 0 ? target : this.create();
-		let end = reader.pos + length;
+		let message = target !== null && target !== void 0 ? target : this.create(), end = reader.pos + length;
 		while (reader.pos < end) {
 			let [fieldNo, wireType] = reader.tag();
 			switch (fieldNo) {
@@ -60099,8 +60043,7 @@ var GetCacheEntryDownloadURLResponse$Type = class extends MessageType {
 		return message;
 	}
 	internalBinaryRead(reader, length, options, target) {
-		let message = target !== null && target !== void 0 ? target : this.create();
-		let end = reader.pos + length;
+		let message = target !== null && target !== void 0 ? target : this.create(), end = reader.pos + length;
 		while (reader.pos < end) {
 			let [fieldNo, wireType] = reader.tag();
 			switch (fieldNo) {
@@ -60737,11 +60680,11 @@ function restoreCacheV1(paths_1, primaryKey_1, restoreKeys_1, options_1) {
 			yield extractTar(archivePath, compressionMethod);
 			info("Cache restored successfully");
 			return cacheEntry.cacheKey;
-		} catch (error$1) {
-			const typedError = error$1;
-			if (typedError.name === ValidationError.name) throw error$1;
-			else if (typedError instanceof HttpClientError && typeof typedError.statusCode === "number" && typedError.statusCode >= 500) error(`Failed to restore: ${error$1.message}`);
-			else warning(`Failed to restore: ${error$1.message}`);
+		} catch (error$3) {
+			const typedError = error$3;
+			if (typedError.name === ValidationError.name) throw error$3;
+			else if (typedError instanceof HttpClientError && typeof typedError.statusCode === "number" && typedError.statusCode >= 500) error(`Failed to restore: ${error$3.message}`);
+			else warning(`Failed to restore: ${error$3.message}`);
 		} finally {
 			try {
 				yield unlinkFile(archivePath);
@@ -60808,11 +60751,11 @@ function restoreCacheV2(paths_1, primaryKey_1, restoreKeys_1, options_1) {
 			yield extractTar(archivePath, compressionMethod);
 			info("Cache restored successfully");
 			return response.matchedKey;
-		} catch (error$4) {
-			const typedError = error$4;
-			if (typedError.name === ValidationError.name) throw error$4;
-			else if (typedError instanceof HttpClientError && typeof typedError.statusCode === "number" && typedError.statusCode >= 500) error(`Failed to restore: ${error$4.message}`);
-			else warning(`Failed to restore: ${error$4.message}`);
+		} catch (error$1) {
+			const typedError = error$1;
+			if (typedError.name === ValidationError.name) throw error$1;
+			else if (typedError instanceof HttpClientError && typeof typedError.statusCode === "number" && typedError.statusCode >= 500) error(`Failed to restore: ${error$1.message}`);
+			else warning(`Failed to restore: ${error$1.message}`);
 		} finally {
 			try {
 				if (archivePath) yield unlinkFile(archivePath);
@@ -60860,12 +60803,7 @@ function saveCache(paths_1, key_1, options_1) {
 */
 function saveCacheV1(paths_1, key_1, options_1) {
 	return __awaiter(this, arguments, void 0, function* (paths, key, options, enableCrossOsArchive = false) {
-		var _a;
-		var _b;
-		var _c;
-		var _d;
-		var _e;
-		var _f;
+		var _a, _b, _c, _d, _e, _f;
 		const compressionMethod = yield getCompressionMethod();
 		let cacheId = -1;
 		const cachePaths = yield resolvePaths(paths);
@@ -60897,9 +60835,9 @@ function saveCacheV1(paths_1, key_1, options_1) {
 			}
 			debug(`Saving Cache (ID: ${cacheId})`);
 			yield saveCache$1(cacheId, archivePath, "", options);
-		} catch (error$3) {
-			const typedError = error$3;
-			if (typedError.name === ValidationError.name) throw error$3;
+		} catch (error$4) {
+			const typedError = error$4;
+			if (typedError.name === ValidationError.name) throw error$4;
 			else if (typedError.name === ReserveCacheError.name) info(`Failed to save: ${typedError.message}`);
 			else if (typedError instanceof HttpClientError && typeof typedError.statusCode === "number" && typedError.statusCode >= 500) error(`Failed to save: ${typedError.message}`);
 			else warning(`Failed to save: ${typedError.message}`);
