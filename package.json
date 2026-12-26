@@ -63,7 +63,7 @@
         "oxlint-tsgolint": "7.1.2000",
         "typescript": "6.0.3",
         "vite": "catalog:default",
-        "vite-plugin-checker": "1.1.0",
+        "vite-plugin-checker": "1.2.0",
         "vitest": "5.1.2"
     },
     "lint-staged": {
