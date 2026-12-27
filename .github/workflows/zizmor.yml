@@ -26,7 +26,7 @@ jobs:
           show-progress: false
 
       - name: Install zizmor
-        uses: taiki-e/install-action@v2.91.10
+        uses: taiki-e/install-action@v2.91.11
         with:
           tool: zizmor
 
