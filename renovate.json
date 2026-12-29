@@ -13,6 +13,11 @@
             "description": "Updates of `@actions-rs-plus/*` (our own org) have no minimum release age, the same as `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`",
             "matchPackageNames": ["@actions-rs-plus/**"],
             "minimumReleaseAge": null
+        },
+        {
+            "description": "Vite writes `dist/`, so an update can change the published action",
+            "matchPackageNames": ["vite"],
+            "semanticCommitType": "build"
         }
     ]
 }
