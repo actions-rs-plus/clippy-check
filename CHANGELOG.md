@@ -1,4 +1,29 @@
 <!-- header goes here -->
+## [2.8.2](https://github.com/actions-rs-plus/clippy-check/compare/v2.8.1..v2.8.2) - 2027-01-01
+
+### 🐛 Bug Fixes
+
+- *(deps)* Update @actions-rs-plus/core (npm) to v0.11.6 by [renovate\[bot\]](https://github.com/renovate[bot]) ([`570597b`](https://github.com/actions-rs-plus/clippy-check/commit/570597b55fa7f53ed1999d7bbc86a735c6cc495b))
+- Address new lints by [Kristof Mattei](https://github.com/kristof-mattei) ([`c18b882`](https://github.com/actions-rs-plus/clippy-check/commit/c18b88244d4742d5a3d6d5ae989097a4d8614214))
+
+### ⚙️ Miscellaneous Tasks
+
+- *(vscode)* Use the TypeScript 7 language service by [Kristof Mattei](https://github.com/kristof-mattei) ([`6e0140d`](https://github.com/actions-rs-plus/clippy-check/commit/6e0140dce7b63c04f90db6b901037dadacce3b94))
+- Commiting changes in dist/. See #3042 by [github\-actions\[bot\]](https://github.com/github-actions[bot]) ([`141d833`](https://github.com/actions-rs-plus/clippy-check/commit/141d8333ceace5ff105f628517d448e6d9e5cc03))
+- Commiting changes in dist/. See #3045 by [github\-actions\[bot\]](https://github.com/github-actions[bot]) ([`a18154c`](https://github.com/actions-rs-plus/clippy-check/commit/a18154ce4247c0e5f501d21c6b43285efdc3ee05))
+- Commiting changes in dist/. See #3049 by [github\-actions\[bot\]](https://github.com/github-actions[bot]) ([`a3ad58a`](https://github.com/actions-rs-plus/clippy-check/commit/a3ad58a762203ba089b869e5f6fb76809ed6de34))
+- Commiting changes in dist/. See #3060 by [github\-actions\[bot\]](https://github.com/github-actions[bot]) ([`a50a639`](https://github.com/actions-rs-plus/clippy-check/commit/a50a639bbf54be31f3ae73703cbed673ef5953f7))
+- Remove the minimum release age for `@actions-rs-plus/*` updates by [Kristof Mattei](https://github.com/kristof-mattei) ([`c6b668c`](https://github.com/actions-rs-plus/clippy-check/commit/c6b668c87d9bfd218ad533c197c4f2c1d46251c5))
+- Commit the rebuilt `dist/` on Renovate PRs by [Kristof Mattei](https://github.com/kristof-mattei) ([`70226bb`](https://github.com/actions-rs-plus/clippy-check/commit/70226bbfe5df93f9157ae9b0d2cd3e94b0ce1bf8))
+- Fix the ShellCheck findings in `update-dist.yml` by [Kristof Mattei](https://github.com/kristof-mattei) ([`228c767`](https://github.com/actions-rs-plus/clippy-check/commit/228c767bed46de5e6b81db0a8dbb7b02ceb82c74))
+- Suppress the `zizmor` `artipacked` finding in `update-dist.yml` by [Kristof Mattei](https://github.com/kristof-mattei) ([`027b75e`](https://github.com/actions-rs-plus/clippy-check/commit/027b75e7e1bf83fd2350320e0a3ac71f654e72b7))
+- Fix the pedantic `zizmor` findings by [Kristof Mattei](https://github.com/kristof-mattei) ([`f34b7f6`](https://github.com/actions-rs-plus/clippy-check/commit/f34b7f6913f55b6773b9540094e7e8c429203e7e))
+- Add the `zizmor` workflow by [Kristof Mattei](https://github.com/kristof-mattei) ([`f47102c`](https://github.com/actions-rs-plus/clippy-check/commit/f47102c805561009cdfb7106b81882314842f6dc))
+- Require the `Actionlint` and `Zizmor` checks by [Kristof Mattei](https://github.com/kristof-mattei) ([`1a662c2`](https://github.com/actions-rs-plus/clippy-check/commit/1a662c2801b439c91361dbf82c7762023a5b5728))
+- Remove `pnpm install` from `semantic-tags-after-release.yml` by [Kristof Mattei](https://github.com/kristof-mattei) ([`33b9898`](https://github.com/actions-rs-plus/clippy-check/commit/33b9898b64640bee9d545eb0f1ca8df71744cbdc))
+- Strip sourcemap links that point to absent files by [Kristof Mattei](https://github.com/kristof-mattei) ([`16ce9ed`](https://github.com/actions-rs-plus/clippy-check/commit/16ce9ed4df854a676d0c6f6983e0a54803db1afe))
+- Format double quotes in toml by [Kristof Mattei](https://github.com/kristof-mattei) ([`90767e8`](https://github.com/actions-rs-plus/clippy-check/commit/90767e8f6c8f0c020c74efb1ee00f44408e35fe0))
+- Use the `build` commit type for updates of `vite` by [Kristof Mattei](https://github.com/kristof-mattei) ([`8a12913`](https://github.com/actions-rs-plus/clippy-check/commit/8a12913791f7cdd9b757db83f1f56d48c88f9b76))
 ## [2.8.1](https://github.com/actions-rs-plus/clippy-check/compare/v2.8.0..v2.8.1) - 2026-12-05
 
 ### 🐛 Bug Fixes
@@ -564,7 +589,7 @@
 - Ensure dist is up to date by [Kristof Mattei](https://github.com/kristof-mattei) ([`3ce21f0`](https://github.com/actions-rs-plus/clippy-check/commit/3ce21f0ba3db8d3c2df93952fe0cf5b90b1662dc))
 - Update build by [Kristof Mattei](https://github.com/kristof-mattei) ([`561a0c1`](https://github.com/actions-rs-plus/clippy-check/commit/561a0c1c19dd175b6f427fdca3dbbd6509323a5b))
 
-### 💼 Other
+### ⚙️ Miscellaneous Tasks
 
 - *(deps)* Bump actions/checkout from 3.3.0 to 3.4.0 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`285f445`](https://github.com/actions-rs-plus/clippy-check/commit/285f44543702b27a3b996be34604567f7495a68d))
 - *(deps)* Bump actions/checkout from 3.4.0 to 3.5.0 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`d8e3848`](https://github.com/actions-rs-plus/clippy-check/commit/d8e3848de83cb19d5397d818193cc18b318fe027))
@@ -655,7 +680,7 @@
 - V2 by [Kristof Mattei](https://github.com/kristof-mattei) ([`4d7beb8`](https://github.com/actions-rs-plus/clippy-check/commit/4d7beb80e4097f1a521dbc468be414e19546dc2b))
 - Bump package by [Kristof Mattei](https://github.com/kristof-mattei) ([`9035ac3`](https://github.com/actions-rs-plus/clippy-check/commit/9035ac35de400d5b7d37b4ce176ebd153e424d29))
 
-### 💼 Other
+### ⚙️ Miscellaneous Tasks
 
 - *(deps)* Bump actions/checkout from 3.1.0 to 3.2.0 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`4040700`](https://github.com/actions-rs-plus/clippy-check/commit/40407001af9d8338efd39dce806a46855ad6cd0f))
 - *(deps)* Bump actions/checkout from 3.2.0 to 3.3.0 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`c2c4dd1`](https://github.com/actions-rs-plus/clippy-check/commit/c2c4dd106fc3264cb46086c69fdb18b6c6947a72))
